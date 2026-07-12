@@ -5,12 +5,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>FLOOK & PIM | Wedding Invitation</title>
+    <title>Flook & Pim | Wedding Invitation</title>
 
+    <meta name="description"
+        content="Wedding Invitation of Flook & Pim">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Noto+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet">
-
 </head>
 
 <body>
@@ -19,26 +30,36 @@
 
 <header class="hero">
 
-    <div class="overlay">
+    <div class="hero-overlay"></div>
 
-        <p class="subtitle">
-            Wedding Invitation
+    <div class="hero-content">
+
+        <p class="hero-subtitle">
+            Together with our families
         </p>
 
-        <h1>FLOOK & PIM</h1>
+        <h1 class="hero-title">
 
-        <p class="invite-text">
+            Flook
 
-            ด้วยความยินดีอย่างยิ่ง<br>
+            <span class="heart">♡</span>
 
-            ขอเรียนเชิญท่านร่วมเป็นเกียรติในงานมงคลสมรสของเรา
+            Pim
+
+        </h1>
+
+        <p class="hero-date">
+
+            18 January 2027
 
         </p>
 
-        <h3>18 มกราคม 2570</h3>
+        <button
+            id="openInvite"
+            class="hero-btn">
 
-        <button id="openInvite">
-            เปิดคำเชิญ
+            Open Invitation
+
         </button>
 
     </div>
@@ -221,6 +242,6 @@ placeholder="จำนวนผู้ร่วมงาน">
 <script src="main.js"></script>
 <script src="countdown.js"></script>
 <script src="rsvp.js"></script>
-
+<script src="petals.js"></script>
 </body>
 </html>

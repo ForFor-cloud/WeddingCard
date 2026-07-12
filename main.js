@@ -40,3 +40,22 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 });
+const opening = document.getElementById("opening-screen");
+
+const enter = document.getElementById("enter-btn");
+
+const content = document.getElementById("content");
+
+enter.addEventListener("click",()=>{
+
+    opening.style.opacity="0";
+
+    setTimeout(()=>{
+
+        opening.style.display="none";
+
+        content.classList.remove("hidden");
+
+    },800);
+
+});

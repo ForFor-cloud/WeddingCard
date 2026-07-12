@@ -1,7 +1,40 @@
 /* ===========================
    RESET
 =========================== */
+/* ===========================
+   GLOBAL VARIABLES
+=========================== */
 
+:root {
+
+    /* Primary */
+    --primary: #7A9E7E;      /* เขียว Sage */
+    --primary-dark: #5F7F63;
+
+    /* Background */
+    --bg: #61c961;
+    --white: #ffffff;
+
+    /* Text */
+    --text: #425043;
+    --text-light: #6F7B70;
+
+    /* Border */
+    --border: #EBC9D4;       /* ชมพูอ่อน */
+
+    /* Accent Pink */
+    --pink: #DFA7B8;
+    --pink-light: #F7E3EA;
+
+    /* Shadow */
+    --shadow: 0 15px 40px rgba(122,158,126,.15);
+
+    /* Radius */
+    --radius: 18px;
+
+    /* Transition */
+    --transition: .35s ease;
+}
 *{
     margin:0;
     padding:0;
@@ -14,7 +47,7 @@ html{
 
 body{
     font-family:'Noto Sans Thai',sans-serif;
-    background:#f8f6f2;
+    background:#d4e8c2;
     color:#444;
     line-height:1.8;
     overflow-x:hidden;
@@ -46,27 +79,127 @@ p{
    HERO
 =========================== */
 
+/* ===========================
+   HERO
+=========================== */
+
 .hero{
+
+    position:relative;
+    isolation:isolate;
     width:100%;
     min-height:100vh;
 
-    background:
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px 20px;
+
+    background-image:
     linear-gradient(
-        rgba(0,0,0,.35),
+        rgba(0,0,0,.45),
         rgba(0,0,0,.35)
     ),
     url("images/cover.jpg");
 
     background-size:cover;
     background-position:center;
+    background-repeat:no-repeat;
+
     background-attachment:fixed;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:20px;
 }
+/* ===========================
+   HERO CONTENT
+=========================== */
 
+.hero-content{
+    position: relative;
+    z-index: 2;
+
+    max-width: 760px;
+
+    text-align: center;
+
+    padding: 50px 40px;
+
+    background: rgba(255,255,255,.08);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    border-radius:24px;
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.25);
+}
+/* ===========================
+   HERO SUBTITLE
+=========================== */
+
+.hero-subtitle{
+
+    color:white;
+
+    font-family:"Poppins",sans-serif;
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    font-size:.9rem;
+
+    margin-bottom:20px;
+
+    opacity:.9;
+}
+/* ===========================
+   HERO TITLE
+=========================== */
+
+.hero-title{
+
+    color:white;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:clamp(4rem,10vw,7rem);
+
+    font-weight:600;
+
+    line-height:1;
+
+    letter-spacing:3px;
+
+    margin-bottom:20px;
+
+}
+.heart{
+
+    display:block;
+
+    margin:18px 0;
+
+    color:#e8c36d;
+
+    font-size:3rem;
+
+}
+.hero-date{
+
+    color:white;
+
+    font-size:1.1rem;
+
+    letter-spacing:3px;
+
+    margin-bottom:40px;
+
+}
 .overlay{
 
     width:90%;
@@ -90,68 +223,42 @@ p{
     0 15px 40px rgba(0,0,0,.25);
 
 }
-
-.subtitle{
-
-    letter-spacing:5px;
-
-    text-transform:uppercase;
-
-    font-size:14px;
-
-    margin-bottom:15px;
-
-    opacity:.9;
-
-}
-
-.overlay h1{
-
-    font-size:70px;
-
-    margin-bottom:20px;
-
-}
-
-.invite-text{
-
-    font-size:20px;
-
-    margin-bottom:25px;
-
-}
-
-.overlay h3{
-
-    font-size:28px;
-
-    margin-bottom:35px;
-
-    color:#ffe5a8;
-
-}
-
-/* ===========================
-   BUTTON
-=========================== */
-
-button{
-
-    background:#c6a15a;
-
-    color:#fff;
-
-    border:none;
-
-    padding:15px 40px;
-
-    font-size:17px;
-
-    border-radius:50px;
+.hero-btn{
 
     cursor:pointer;
 
-    transition:.35s;
+    padding:18px 48px;
+
+    border-radius:999px;
+
+    border:2px solid #d4af37;
+
+    background:transparent;
+
+    color:white;
+
+    font-size:1rem;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    transition:.4s;
+
+}
+.hero-btn:hover{
+
+    background:#d4af37;
+
+    color:#222;
+
+    transform:translateY(-5px);
+
+    box-shadow:
+
+    0 20px 40px
+
+    rgba(212,175,55,.45);
 
 }
 
@@ -612,5 +719,194 @@ button{
         transform:scale(1);
 
     }
+
+}
+/* ===========================
+   HERO ANIMATION
+=========================== */
+
+.hero-content{
+
+    animation:heroFade 1.4s ease;
+
+}
+
+@keyframes heroFade{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:inherit;
+
+    z-index:0;
+
+    transform:scale(1);
+
+    animation:bgZoom 18s linear infinite alternate;
+
+}
+
+@keyframes bgZoom{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.08);
+
+    }
+
+}
+/* ===========================
+   OPENING SCREEN
+=========================== */
+
+#opening-screen{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#f8f5ef;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+    transition:.8s;
+
+}
+
+.opening-content{
+
+    text-align:center;
+
+}
+
+.opening-top{
+
+    letter-spacing:6px;
+
+    text-transform:uppercase;
+
+    margin-bottom:25px;
+
+    color:#777;
+
+}
+
+.opening-content h1{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:5rem;
+
+    line-height:1.1;
+
+    margin-bottom:20px;
+
+}
+
+.opening-content span{
+
+    display:block;
+
+    color:#d4af37;
+
+    margin:15px 0;
+
+}
+
+.opening-date{
+
+    margin-bottom:40px;
+
+}
+
+#enter-btn{
+
+    cursor:pointer;
+
+    border:none;
+
+    padding:18px 50px;
+
+    border-radius:999px;
+
+    background:#d4af37;
+
+    color:white;
+
+    transition:.35s;
+
+}
+
+#enter-btn:hover{
+
+    transform:translateY(-4px);
+
+}
+#petals{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:9999;
+}
+
+.petal{
+    position:absolute;
+    top:-80px;
+    width:40px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-100px) rotate(0deg);
+opacity:0;
+}
+
+10%{
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh) rotate(720deg);
+opacity:0;
+}
 
 }
